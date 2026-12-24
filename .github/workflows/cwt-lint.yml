@@ -1,0 +1,24 @@
+name: CWT syntax
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check all CWT files
+        env:
+          VERSION: cwt-lint-v0.1.0
+          SHA256: e22fdb4fcbb8c4b35393a3e2edbfae6712dbbbeb305ef19867003428f60ccf23
+        run: |
+          bin="$RUNNER_TEMP/cwt-lint"
+          curl -fsSL --retry 3 "https://github.com/pdx-foundry/pdxtra/releases/download/$VERSION/cwt-lint-linux-x86_64" -o "$bin"
+          echo "$SHA256  $bin" | sha256sum --check
+          chmod +x "$bin"
+          "$bin" config/
