@@ -1,4 +1,0 @@
-single_alias[test] = {
- x = sceop[fleet]
- y = int[1...999]
-}
