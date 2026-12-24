@@ -143,6 +143,7 @@ alias[fleet_action:find_closest_fleet] = {
     system_only = bool
 }
 
+alias[fleet_action:effect] = <scripted_effect>
 alias[fleet_action:effect] = {
 	### TODO: ID seems to have to be in quotes (Vanilla also does that). Also, I think they are meant to be unique ideas, but I'm not sure about that. -Caligula
     id = scalar
