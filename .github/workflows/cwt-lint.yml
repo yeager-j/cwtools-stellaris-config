@@ -29,4 +29,11 @@ jobs:
           curl -fsSL --retry 3 "https://github.com/pdx-foundry/pdxtra/releases/download/$VERSION/cwt-lint-linux-x86_64" -o "$bin"
           echo "$SHA256  $bin" | sha256sum --check
           chmod +x "$bin"
-          "$bin" config/ --core pls/cwt/core
+          # GitHub limits inline annotations. Keep every message in the summary.
+          set -o pipefail
+          status=0
+          "$bin" config/ --core pls/cwt/core | tee "$RUNNER_TEMP/results" || status=$?
+          echo '### CWT results' >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          sed -E 's/^::(warning|error) [^:]*::/\1: /; s/^/    /' "$RUNNER_TEMP/results" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
