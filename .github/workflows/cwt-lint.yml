@@ -12,13 +12,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Get shared CWT declarations
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: DragonKnightOfBreeze/Paradox-Language-Support
+          ref: 0b3ece4ae4afb7f44e3ee3f75b8c31a4947cd6fe
+          path: pls
+          sparse-checkout: cwt/core
+          persist-credentials: false
       - name: Check all CWT files
         env:
-          VERSION: cwt-lint-v0.1.1
-          SHA256: 395acd5892bfebec9eeba0a14b31e55dbd232ee731c528b5a8b60274951e77bd
+          VERSION: cwt-lint-v0.2.0
+          SHA256: 86573ba080b370821af3f04bc9f1c222905ebed47962b08eb20bf17ad136d726
         run: |
           bin="$RUNNER_TEMP/cwt-lint"
           curl -fsSL --retry 3 "https://github.com/pdx-foundry/pdxtra/releases/download/$VERSION/cwt-lint-linux-x86_64" -o "$bin"
           echo "$SHA256  $bin" | sha256sum --check
           chmod +x "$bin"
-          "$bin" config/
+          "$bin" config/ --core pls/cwt/core
