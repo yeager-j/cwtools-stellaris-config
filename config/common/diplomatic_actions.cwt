@@ -27,6 +27,16 @@ types = {
 
 diplomatic_action = {
 	## cardinality = 0..1
+	action_stack = {
+		max_counter = int
+		tooltip = localisation
+		possible = single_alias_right[trigger_clause]
+		resources = {
+			category = <economic_category>
+			alias_name[economic_template] = alias_match_left[economic_template]
+		}
+	}
+	## cardinality = 0..1
 	icon = <sprite>
 	## cardinality = 0..1
 	action_type = enum[action_type]

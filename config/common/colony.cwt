@@ -145,6 +145,7 @@ colony_automation_exception = {
 
 	## cardinality = 0..1
 	job_changes = {
+		## cardinality = 1..inf
 		scalar = {
 			## cardinality = 0..1
 			available = single_alias_right[trigger_clause]

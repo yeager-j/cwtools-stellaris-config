@@ -21,6 +21,7 @@ types = {
 		path = "game/common/resolution_groups"
 		path_extension = .txt
 	}
+	## type_key_filter <> any
 	type[resolution] = {
 		path = "game/common/resolutions"
 		path_extension = .txt
@@ -72,6 +73,8 @@ resolution_group = {
 
 ## replace_scopes = { this = country root = country from = country }
 resolution = {
+	## cardinality = 0..1
+	harmonicism = bool
 	icon = <sprite>
 	## cardinality = 0..inf
 	resources = {

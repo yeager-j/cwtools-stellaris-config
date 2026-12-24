@@ -41,6 +41,10 @@ types = {
 
 
 ship_size = {
+	## cardinality = 0..1
+	use_ai_design_role_from = <ship_size>
+	## cardinality = 0..1
+	ignore_closed_borders = bool
 
 	## cardinality = 0..2
 	graphical_culture = {
@@ -244,9 +248,9 @@ ship_size = {
 	subtype[space_fauna] = {
 		## cardinality = ~1..1
 		ship_category = <ship_categories>
-		## cardinality = ~1..1
+		## cardinality = 0..1
 		mutation_components_size = enum[mutation_components_size]
-		## cardinality = ~1..1
+		## cardinality = 0..1
 		space_fauna_values = {
 			## cardinality = 0..1
 			age_threshold = {

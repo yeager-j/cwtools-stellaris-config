@@ -24,6 +24,8 @@ types = {
 
 ## replace_scopes = { root = situation this = situation }
 situation_type = {
+	## cardinality = 0..1
+	revolt_situation = bool
 	## cardinality = 0..inf
 	picture = <sprite>
 	## cardinality = 0..inf

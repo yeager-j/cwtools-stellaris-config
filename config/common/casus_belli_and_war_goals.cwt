@@ -77,6 +77,8 @@ casus_belli = {
 }
 
 war_goal = {
+	## cardinality = 0..1
+	defeat_nomad_on_all_arkships_lost = bool
 	casus_belli = <casus_belli>
 	
 	#### This decides whether this war goal should be only listed for Proxy Wars

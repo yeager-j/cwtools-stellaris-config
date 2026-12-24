@@ -292,6 +292,8 @@ component_template = {
 		## cardinality = 0..1
 		collateral_damage = float
 		## cardinality = 0..1
+		collateral_damage = { min = float max = float }
+		## cardinality = 0..1
 		collateral_range = float
 
 		## cardinality = 0..1

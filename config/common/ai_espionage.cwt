@@ -27,6 +27,7 @@ espionage_spynetwork = {
 	}
 	operation_selector = weighted_random_available
 	operations = {
+		## cardinality = 1..inf
 		<espionage_operation> = {
 			operation_policy = <espionage_operation_policy>
 			target_value = {

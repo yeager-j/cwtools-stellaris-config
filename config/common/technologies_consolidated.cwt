@@ -153,7 +153,7 @@ technology = {
 		## cardinality = 0..1
 		## replace_scopes = { this = country root = country }
 		modifier = single_alias_right[modifier_clause]
-		## cardinality = 0..1
+		## cardinality = 0..inf
 		prereqfor_desc = {
 			## cardinality = 0..4
 			hide_prereq_for_desc = enum[prereq_for_category]
@@ -229,7 +229,7 @@ technology = {
 	## replace_scopes = { this = country root = country }
 	modifier = single_alias_right[modifier_clause]
 
-	## cardinality = 0..1
+	## cardinality = 0..inf
 	prereqfor_desc = {
 		## cardinality = 0..4
 		hide_prereq_for_desc = enum[prereq_for_category]

@@ -1,4 +1,5 @@
 types = {
+	## type_key_filter <> any
 	type[specialist_subject_type] = {
 		path = "game/common/specialist_subject_types"
 		path_extension = .txt

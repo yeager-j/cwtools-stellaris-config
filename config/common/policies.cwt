@@ -13,6 +13,11 @@ policy = {
 	## cardinality = 0..inf
 	category = <policy_category>
 	## cardinality = 0..1
+	category = {
+		## cardinality = 1..inf
+		<policy_category>
+	}
+	## cardinality = 0..1
 	## replace_scopes = { this = country root = country }
 	potential = single_alias_right[trigger_clause]
 
@@ -25,7 +30,7 @@ policy = {
 	## replace_scopes = { this = country root = country }
 	on_activate = single_alias_right[effect_clause]
 
-	## cardinality = 1..20
+	## cardinality = 1..inf
 	## replace_scopes = { this = country root = country }
 	option = {
 		name = localisation

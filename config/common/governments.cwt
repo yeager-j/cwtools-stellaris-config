@@ -996,6 +996,8 @@ alias[government_trigger:AND] = {
 	always = bool
 }
 alias[government_trigger:limit] = {
+	## cardinality = 0..1
+	has_machine_age_dlc = bool
 	alias_name[government_trigger] = alias_match_left[government_trigger]
 	## cardinality = 0..1
 	text = localisation
