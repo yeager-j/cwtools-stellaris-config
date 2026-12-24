@@ -1,0 +1,39 @@
+name: CWT syntax
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get shared CWT declarations
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: DragonKnightOfBreeze/Paradox-Language-Support
+          ref: 0b3ece4ae4afb7f44e3ee3f75b8c31a4947cd6fe
+          path: pls
+          sparse-checkout: cwt/core
+          persist-credentials: false
+      - name: Check all CWT files
+        env:
+          VERSION: cwt-lint-v0.2.0
+          SHA256: 86573ba080b370821af3f04bc9f1c222905ebed47962b08eb20bf17ad136d726
+        run: |
+          bin="$RUNNER_TEMP/cwt-lint"
+          curl -fsSL --retry 3 "https://github.com/pdx-foundry/pdxtra/releases/download/$VERSION/cwt-lint-linux-x86_64" -o "$bin"
+          echo "$SHA256  $bin" | sha256sum --check
+          chmod +x "$bin"
+          # GitHub limits inline annotations. Keep every message in the summary.
+          set -o pipefail
+          status=0
+          "$bin" config/ --core pls/cwt/core | tee "$RUNNER_TEMP/results" || status=$?
+          echo '### CWT results' >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          sed -E 's/^::(warning|error) [^:]*::/\1: /; s/^/    /' "$RUNNER_TEMP/results" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
