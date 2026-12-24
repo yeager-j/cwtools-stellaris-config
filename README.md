@@ -11,7 +11,7 @@ If you'd like to contribute, press the pen icon on any file, then press "Create 
 
 ### Check CWT syntax
 
-Download the executable for your system from [cwt-lint v0.1.0](https://github.com/pdx-foundry/pdxtra/releases/tag/cwt-lint-v0.1.0).
+Download the executable for your system from [cwt-lint v0.1.1](https://github.com/pdx-foundry/pdxtra/releases/tag/cwt-lint-v0.1.1).
 Verify it against SHA256SUMS. On Linux or macOS rename it to `cwt-lint` and run
 `chmod +x cwt-lint && ./cwt-lint config/` from this directory. On Windows run
 `.\cwt-lint-windows-x86_64.exe config\` in PowerShell. No game or Rust installation is needed.
