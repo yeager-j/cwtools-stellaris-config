@@ -10452,7 +10452,7 @@ alias[effect:set_rule_subject_ideological_type] = enum[rule_subject_ideological_
 
 ### Forces the application of an action to a scoped faction if the potential is fullfilled and the action available
 ## scopes = { pop_faction }
-alias[effect:faction_action] = <ideology_action>
+alias[effect:faction_action] = enum[pop_faction_action]
 
 ### Cancel and removes player's current crisis path
 ## scopes = { country }

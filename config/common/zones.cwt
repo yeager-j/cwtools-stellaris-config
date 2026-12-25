@@ -100,7 +100,7 @@ zone = {
             ## cardinality = 0..1
             all
             ## cardinality = 0..inf
-            <building>
+            value[building_set]
         }
     }
 
