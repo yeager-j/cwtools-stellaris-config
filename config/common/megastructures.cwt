@@ -450,6 +450,8 @@ megastructure_overclock_type = {
 	###
 	### A megastructure with no mode set yet is the exception: anything above 0 will be picked.
 	## cardinality = 0..1
+	ai_weight = int
+	## cardinality = 0..1
 	## replace_scopes = { this = megastructure root = megastructure }
 	ai_weight = {
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
