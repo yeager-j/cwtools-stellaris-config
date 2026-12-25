@@ -2,9 +2,15 @@ types = {
 	type[game_concept] = {
 		path = "game/common/game_concepts"
 		path_extension = .txt
+		subtype[default_tooltip] = {
+			## cardinality = 0..0
+			tooltip_override = scalar
+		}
 		localisation = {
 			name = "$"
-			desc = "$_desc"
+			subtype[default_tooltip] = {
+				desc = "$_desc"
+			}
 		}
 		images = {
 			## optional

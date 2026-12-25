@@ -2,9 +2,29 @@ types = {
 	type[pop_faction] = {
 		path = "game/common/pop_faction_types"
 		path_extension = .txt
+		subtype[default_name] = {
+			## cardinality = 0..0
+			swappable_data = {
+				default = {
+					name = scalar
+				}
+			}
+		}
+		subtype[default_desc] = {
+			## cardinality = 0..0
+			swappable_data = {
+				default = {
+					desc = scalar
+				}
+			}
+		}
 		localisation = {
-			name = "pft_$"
-			desc = "pft_$_desc"
+			subtype[default_name] = {
+				name = "pft_$"
+			}
+			subtype[default_desc] = {
+				desc = "pft_$_desc"
+			}
 		}
 		images = {
 			icon = "GFX_faction_icon_$" # inferred

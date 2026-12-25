@@ -2,10 +2,22 @@ types = {
     type[mission] = {
         path = "game/common/missions/missions"
         path_extension = .txt
+        subtype[default_desc] = {
+            ## cardinality = 0..0
+            desc = scalar
+            ## cardinality = 0..0
+            desc = {}
+            ## cardinality = 0..0
+            desc_operator = scalar
+            ## cardinality = 0..0
+            desc_operator = {}
+        }
         localisation = {
             name = "$"
-            desc = "$_desc"
             desc = desc
+            subtype[default_desc] = {
+                desc = "$_desc"
+            }
         }
         images = {
             ## optional
