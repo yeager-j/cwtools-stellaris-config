@@ -13,7 +13,8 @@ alias[effect:<scripted_effect>] = {
 ### Executes enclosed effects if limit criteria are met
 ## scopes = any
 alias[effect:if] = {
-	## cardinality = ~1..1
+	### Without a limit, the block always runs
+	## cardinality = 0..1
 	limit = single_alias_right[trigger_clause]
 	alias_name[effect] = alias_match_left[effect]
 }
@@ -22,7 +23,8 @@ alias[effect:if] = {
 ### if = { limit = { <triggers> } <effects> }
 ## scopes = any
 alias[effect:else_if] = {
-	## cardinality = ~1..1
+	### Without a limit, the block always runs
+	## cardinality = 0..1
 	limit = single_alias_right[trigger_clause]
 	alias_name[effect] = alias_match_left[effect]
 }
@@ -269,6 +271,7 @@ alias[effect:fleet_event] = {
 alias[effect:planet_event] = {
 	id = <event.scopeless>
 	id = <event.planet>
+	id = <event.carrier>
 	### optional: specify delay
 	## cardinality = 0..1
 	days = int_value_field
@@ -1438,8 +1441,9 @@ alias[effect:remove_trait] = {
 ### Repeats enclosed effects while limit criteria are met or until set iteration count is reached
 ## scopes = any
 alias[effect:while] = {
+	### The game ignores the operator and runs this many times
 	## cardinality = 0..1
-	count = int_value_field
+	count == int_value_field
 	## cardinality = 0..1
 	limit = single_alias_right[trigger_clause]
 	alias_name[effect] = alias_match_left[effect]
@@ -3994,10 +3998,11 @@ alias[effect:spawn_planet] = {
 ## scopes = { megastructure fleet galactic_object starbase no_scope colony planet ship carrier }
 ## push_scope = galactic_object
 alias[effect:spawn_system] = {
+	### The game ignores the operator of both distances
 	## cardinality = 0..1
-	min_distance = value_field
+	min_distance == value_field
 	## cardinality = 0..1
-	max_distance = value_field
+	max_distance == value_field
 	## cardinality = 0..1
 	direction = enum[system_direction]
 	## cardinality = 0..1
@@ -4069,7 +4074,7 @@ alias[effect:tooltip] = single_alias_right[effect_clause]
 
 ### if a planet has trigger_megastructure_icon = yes then the map icon for the star will show a megastructure icon
 ## scopes = { planet }
-alias[effect:trigger_megastructure_icon] = yes
+alias[effect:trigger_megastructure_icon] = bool
 
 ### Starts an upgrade process on a mega structure.
 ## scopes = { megastructure }
@@ -4744,6 +4749,7 @@ alias[effect:destroy_and_spawn_debris_for] = scope_group[target_country]
 ### Destroys up to navel_cap worth of ships in the target fleet (with death graphics)
 ## scopes = any
 alias[effect:destroy_fleet_naval_cap] = {
+	## cardinality = 0..1
 	target = scope[fleet]
 
 	### default 1
@@ -10861,11 +10867,11 @@ alias[effect:ordered_owned_colony] = {
 	limit = single_alias_right[trigger_clause]
 
 	### integer, starting with 0
-	## cardinality = 1..1
+	## cardinality = 0..1
 	position = int
 
 	### <variable>/trigger:<trigger>
-	## cardinality = 1..1
+	## cardinality = 0..1
 	order_by = value_field
 
 	### default: no - if yes, then 0 is lowest rather than highest

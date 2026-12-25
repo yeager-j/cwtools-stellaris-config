@@ -172,6 +172,13 @@ event = {
 		show_sound_clear = yes
 		## cardinality = 0..1
 		trigger_clear = yes
+		### The base can set is_triggered_only
+		## cardinality = 0..1
+		weight_multiplier = {
+			factor = float
+			## cardinality = 0..100
+			alias_name[modifier_rule] = alias_match_left[modifier_rule]
+		}
 	}
 
 	subtype[hidden] = {
@@ -527,6 +534,14 @@ event = {
 		## cardinality = 0..1
 		pre_triggers = {
 			alias_name[country_pre_trigger] = alias_match_left[country_pre_trigger]
+		}
+	}
+	subtype[ship] = {
+		### Like trigger, but only uses certain simple triggers
+		## cardinality = 0..1
+		pre_triggers = {
+			## cardinality = 0..1
+			has_owner = bool
 		}
 	}
 	subtype[fleet] = {
