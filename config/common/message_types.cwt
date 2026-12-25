@@ -4,9 +4,15 @@ types = {
 		path = "game/common/message_types"
 		path_extension = .txt
 		name_field = key
+		subtype[unnamed] = {
+			## cardinality = 0..0
+			name = scalar
+		}
 		localisation = {
 			name = name
-			name = "MESSAGE_$_TITLE"
+			subtype[unnamed] = {
+				name = "MESSAGE_$_TITLE"
+			}
 		}
 		images = {
 			icon = icon

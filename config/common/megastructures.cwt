@@ -28,7 +28,7 @@ types = {
 		path_extension = .txt
 		localisation = {
 			name = "$"
-			desc = "$_DESC"
+			desc = "$_desc"
 		}
 		images = {
 			## optional

@@ -3,10 +3,18 @@ types = {
 	type[anomaly_category] = {
 		path = "game/common/anomalies"
 		path_extension = .txt
+		subtype[default_desc] = {
+			## cardinality = 0..0
+			desc = scalar
+			## cardinality = 0..0
+			desc = {}
+		}
 		localisation = {
 			name = "$"
-			desc = "$_desc"
 			desc = desc
+			subtype[default_desc] = {
+				desc = "$_desc"
+			}
 		}
 		images = {
 			## primary

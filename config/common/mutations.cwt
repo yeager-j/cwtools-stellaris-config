@@ -3,8 +3,9 @@ types = {
 		path = "game/common/mutations"
 		path_extension = .txt
 		localisation = {
-			name = "$"
-			desc = "$_desc"
+			# The game converts the key to capitals
+			name = "$|u"
+			desc = "$_desc|u"
 		}
 		images = {
 			icon = icon
