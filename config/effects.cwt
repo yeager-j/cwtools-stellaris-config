@@ -571,7 +571,7 @@ alias[effect:set_planet_flag] = value_set[planet_flag]
 
 ### Sets an arbitrarily-named flag on the scoped colony carrier (Note: Colony doesn't store flags. Using any of the carrier_flag effects/triggers in colony scope will access flags in the colony carrier instead.)
 ## scopes = { colony planet ship carrier }
-alias[effect:set_carrier_flag] = value_set[carrier_flag]
+alias[effect:set_carrier_flag] = value_set[planet_flag]
 
 ### Sets an arbitrarily-named flag on the scoped pop_group's faction/pop_group faction
 ## scopes = { pop_faction }
@@ -666,7 +666,7 @@ alias[effect:remove_planet_flag] = value[planet_flag]
 ### Removes a flag from the scoped colony carrier
 ## scopes = { colony planet ship carrier }
 ## severity = warning
-alias[effect:remove_carrier_flag] = value[carrier_flag]
+alias[effect:remove_carrier_flag] = value[planet_flag]
 
 ### Removes a flag from the scoped pop_group's faction/pop_group faction
 ## scopes = { pop_faction }
@@ -1283,6 +1283,12 @@ alias[effect:set_variable] = {
 	which = value_set[variable]
 	value = value_field
 }
+### Sets or creates an arbitrarily-named variable with a specific value in the current scope (Note: Colony doesn't store variables. Using any of the variable effects/triggers in colony scope will access variables in the colony carrier instead.)
+## scopes = { megastructure country pop_group fleet galactic_object leader army ambient_object species bypass pop_faction war federation starbase deposit sector archaeological_site first_contact spy_network espionage_operation espionage_asset agreement situation astral_rift ship_growth_stage colony planet ship carrier }
+alias[effect:set_variable] = {
+	variable = value_set[variable]
+	value = value_field
+}
 
 ### Sets a variable to a random value within the specified bounds
 ## scopes = { megastructure country pop_group fleet galactic_object leader army ambient_object species bypass pop_faction war federation starbase deposit sector archaeological_site first_contact spy_network espionage_operation espionage_asset agreement situation astral_rift ship_growth_stage colony planet ship carrier }
@@ -1314,7 +1320,7 @@ alias[effect:add_variable] = {
 ### Decrements a previously-set variable by a specific amount
 ## scopes = { megastructure country pop_group fleet galactic_object leader army ambient_object species bypass pop_faction war federation starbase deposit sector archaeological_site first_contact spy_network espionage_operation espionage_asset agreement situation astral_rift ship_growth_stage colony planet ship carrier }
 alias[effect:subtract_variable] = {
-	which = value[variable]
+	which = value_set[variable]
 	value = value_field
 }
 
@@ -5662,7 +5668,7 @@ alias[effect:remove_ideology_flag] = value[ideology_flag]
 alias[effect:export_modifier_duration_to_variable] = {
 	modifier = <modifier>
 	modifier = <static_modifier>
-	variable = value[variable]
+	variable = value_set[variable]
 }
 
 ### Deletes the target dimensional fleet
@@ -11146,7 +11152,7 @@ alias[effect:set_system_locked] = bool
 ### Sets an arbitrarily-named flag on the scoped colony carrier for a set duration
 ## scopes = { colony planet ship carrier }
 alias[effect:set_timed_carrier_flag] = {
-	flag = value_set[carrier_flag]
+	flag = value_set[planet_flag]
 	enum[days_months_year] = int_value_field
 	### (optional: add 0 to random - 1 more days)
 	## cardinality = 0..1
