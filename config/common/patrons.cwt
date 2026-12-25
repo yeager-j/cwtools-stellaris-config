@@ -357,6 +357,10 @@ psionic_aura = {
         ## replace_scopes = { this = colony root = colony }
         rival_planet_modifier = single_alias_right[triggered_modifier_for_trigger_details]
 
+        ## cardinality = 0..1
+        ## replace_scopes = { this = system root = system }
+        triggered_system_modifier = single_alias_right[triggered_modifier_for_trigger_details]
+
 		## cardinality = 0..1
 		ai_weight_coefficient = float
     }
