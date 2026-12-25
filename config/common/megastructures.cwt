@@ -73,6 +73,10 @@ megastructure = {
 	## cardinality = 0..1
 	place_entity_on_planet_plane = bool
 	## cardinality = 0..1
+	scoped_name = localisation
+	## cardinality = 0..1
+	locked_module_custom_tooltip = localisation
+	## cardinality = 0..1
 	nomad_reactivatable = bool
 	## cardinality = 0..1
 	entity_offset = { x = float y = float }

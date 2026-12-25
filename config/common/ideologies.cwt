@@ -78,6 +78,14 @@ ideology = {
         alias_name[modifier_rule] = alias_match_left[modifier_rule]
     }
 
+    ### Resources block (cost, produces, upkeep)
+    ## cardinality = 0..1
+    resources = {
+        ## cardinality = 0..1
+        category = <economic_category>
+        alias_name[economic_template] = alias_match_left[economic_template]
+    }
+
     ### Levels composing the Ideological Strength of the Ideology. Used to unlock tenets
     ## cardinality = 0..inf
     strength_level = {
@@ -234,19 +242,13 @@ ideology_reach = {
     value = {
         ## cardinality = 0..1
         possible = single_alias_right[trigger_clause]
-        ## cardinality = 0..inf
-        modifier = {
-            alias_name[modifier_rule] = alias_match_left[modifier_rule]
-        }
+        alias_name[modifier_rule] = alias_match_left[modifier_rule]
     }
     ## cardinality = 0..inf
     weight = {
         ## cardinality = 0..1
         possible = single_alias_right[trigger_clause]
-        ## cardinality = 0..inf
-        modifier = {
-            alias_name[modifier_rule] = alias_match_left[modifier_rule]
-        }
+        alias_name[modifier_rule] = alias_match_left[modifier_rule]
     }
     ### Calculated per system when calculating reach propagation (used alongside ideological_push_mult modifiers)
     ### this: System (owner is valid)
@@ -254,10 +256,7 @@ ideology_reach = {
     ## replace_scopes = { this = system root = system from = owner fromfrom = country }
     ## cardinality = 0..inf
     ideological_push = {
-        ## cardinality = 0..inf
-        modifier = {
-            alias_name[modifier_rule] = alias_match_left[modifier_rule]
-        }
+        alias_name[modifier_rule] = alias_match_left[modifier_rule]
     }
 
     ### Calculated per system when calculating reach propagation (used alongside ideological_resistance_mult and foreign_ideological_push_mult modifiers)
@@ -267,10 +266,7 @@ ideology_reach = {
     ## replace_scopes = { this = system root = system from = country fromfrom = country }
     ## cardinality = 0..inf
     ideological_resistance = {
-        ## cardinality = 0..inf
-        modifier = {
-            alias_name[modifier_rule] = alias_match_left[modifier_rule]
-        }
+        alias_name[modifier_rule] = alias_match_left[modifier_rule]
     }
 }
 

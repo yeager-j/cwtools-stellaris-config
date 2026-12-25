@@ -9,6 +9,10 @@ types = {
 		subtype[start] = {
 			start_tech = yes
 		}
+		### Never offered by research, so a cost is optional
+		subtype[unweighted] = {
+			weight = 0
+		}
 		## group = technology_attribute
 		subtype[rare] = {
 			is_rare = yes
@@ -110,13 +114,23 @@ technology = {
 		## cardinality = 0..1
 		weight = float
 	}
-	subtype[!start] = {
+	subtype[!start&unweighted] = {
+		## cardinality = 0..1
+		cost = int
+		## cardinality = 0..1
+		cost = {
+			alias_name[modifier_rule] = alias_match_left[modifier_rule]
+		}
+	}
+	subtype[!start&!unweighted] = {
 		## cardinality = ~1..1
 		cost = int
 		## cardinality = ~1..1
 		cost = {
 			alias_name[modifier_rule] = alias_match_left[modifier_rule]
 		}
+	}
+	subtype[!start] = {
 		weight = float
 		# usually in ""
 		### NOT use in vanilla.Definition of dangerous technology, rare technology, and insightful technology provided to modders for use

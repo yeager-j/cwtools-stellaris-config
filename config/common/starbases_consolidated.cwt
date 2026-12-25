@@ -39,6 +39,17 @@ types = {
 starbase_building = {
 	## cardinality = 0..1
 	name = localisation
+	## cardinality = 0..1
+	name = single_alias_right[triggered_desc_clause]
+	## cardinality = 0..1
+	desc = localisation
+	## cardinality = 0..1
+	desc = single_alias_right[triggered_desc_clause]
+	icon = {
+		## cardinality = 0..1
+		trigger = single_alias_right[trigger_clause]
+		text = <sprite>
+	}
 	icon = <sprite>
 	icon = {
 	    icon = <sprite>
@@ -233,6 +244,19 @@ starbase_building = {
 #Done based on educated guesswork
 ## replace_scopes = { this = starbase root = starbase from = country }
 starbase_module = {
+	## cardinality = 0..1
+	name = localisation
+	## cardinality = 0..1
+	name = single_alias_right[triggered_desc_clause]
+	## cardinality = 0..1
+	desc = localisation
+	## cardinality = 0..1
+	desc = single_alias_right[triggered_desc_clause]
+	icon = {
+		## cardinality = 0..1
+		trigger = single_alias_right[trigger_clause]
+		text = <sprite>
+	}
 	icon =  <sprite>
 	icon = {
 	    icon = <sprite>

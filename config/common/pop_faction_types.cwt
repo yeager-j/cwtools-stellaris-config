@@ -64,13 +64,22 @@ pop_faction = {
 	### How much extra weight will receive a candidate from this faction
 	support_multiplier = float
 
+	### Exponent for the support of this faction. Default 1
+	## cardinality = 0..1
+	support_weight_exponent = float
+
+	## cardinality = 0..1
+	## replace_scopes = { this = country root = country }
+	country_modifier = single_alias_right[modifier_clause]
+
 	### Primary ethic for this faction
 	## cardinality = 0..1
 	guiding_ethic = <ethic>
 
-	## cardinality = 1..inf
+	### The game derives a missing name, description and icon from the key
+	## cardinality = 0..inf
 	swappable_data = {
-		## cardinality = 1..1
+		## cardinality = 0..1
 		default = {
 			## cardinality = 0..1
 			name = localisation
@@ -78,6 +87,8 @@ pop_faction = {
 			desc = localisation
 			## cardinality = 0..1
 			icon = <sprite>
+			### Defaults to <guiding ethic>_texticon
+			## cardinality = 0..1
 			visual_ethic = localisation
 		}
 		## cardinality = 0..inf
@@ -94,6 +105,8 @@ pop_faction = {
 			weight = int
 			## cardinality = 0..1
 			key = localisation
+			### Defaults to <guiding ethic>_texticon
+			## cardinality = 0..1
 			visual_ethic = localisation
 		}
 	}
@@ -226,6 +239,7 @@ pop_faction = {
 
 			## cardinality = 0..1
 			cost = {
+				## cardinality = 0..inf
 				<resource> = int
 			}
 

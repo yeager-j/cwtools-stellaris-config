@@ -119,6 +119,7 @@ resolution = {
 	## cardinality = 0..1
 	valid_target = single_alias_right[trigger_clause]
 	ai_weight = {
+		## cardinality = 0..1
 		enum[weight_or_base] = float
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
 	}
