@@ -2426,6 +2426,10 @@ alias[trigger:has_active_event] = {
 ## scopes = { colony planet ship carrier }
 alias[trigger:free_building_slots] == int_value_field
 
+### Checks if the colony has a free slot that can hold the given building
+## scopes = { colony planet ship carrier }
+alias[trigger:has_free_slot_for_building] = <building>
+
 ### Checks if species has specified archetype:
 ## scopes = { species }
 alias[trigger:is_archetype] = <species_archetype>
@@ -4407,6 +4411,11 @@ alias[trigger:count_country_neighbor_to_system] = {
 ## scopes = { country }
 ## push_scope = country
 alias[trigger:any_rival_country] = single_alias_right[trigger_clause]
+
+### Checks whether any ideological rival of the scoped country meets the enclosed conditions
+## scopes = { country }
+## push_scope = country
+alias[trigger:any_ideological_rival_country] = single_alias_right[trigger_clause]
 
 ### Iterate through all countries rivalled by the scoped country - checks whether the enclosed triggers return true for X/all of them
 ## scopes = { country }

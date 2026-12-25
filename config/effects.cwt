@@ -950,7 +950,7 @@ alias[effect:set_timed_espionage_asset_flag] = {
 
 ### Sets an arbitrarily-named flag on the scoped ideology for a set duration
 ## scopes = { ideology }
-alias[effect:set_timed_espionage_asset_flag] = {
+alias[effect:set_timed_ideology_flag] = {
 	flag = value_set[ideology_flag]
 	enum[days_months_year] = int_value_field
 	### (optional: add 0 to random - 1 more days)
