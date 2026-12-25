@@ -6628,7 +6628,10 @@ alias[trigger:fallen_empire_strength_scale] == value_field
 
 ### Checks whether a random anomaly could spawn on the planet for the given surveyor ship or fleet
 ## scopes = { planet }
-alias[trigger:can_spawn_random_anomaly] = bool
+alias[trigger:can_spawn_random_anomaly] = scope[ship]
+### Checks whether a random anomaly could spawn on the planet for the given surveyor ship or fleet
+## scopes = { planet }
+alias[trigger:can_spawn_random_anomaly] = scope[fleet]
 
 ### Checks whether a random archaeological site could spawn on the scoped planet
 ## scopes = { planet }
