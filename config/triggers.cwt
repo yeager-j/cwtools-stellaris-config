@@ -1684,6 +1684,12 @@ alias[trigger:is_bridge] = bool
 alias[trigger:is_constructing] = megastructure
 ### Checks if the scoped construction ship is building the specified thing
 ## scopes = { ship fleet }
+alias[trigger:is_constructing] = starbase
+### Checks if the scoped construction ship is building the specified thing
+## scopes = { ship fleet }
+alias[trigger:is_constructing] = observation_post
+### Checks if the scoped construction ship is building the specified thing
+## scopes = { ship fleet }
 alias[trigger:is_constructing] = <megastructure>
 ### Checks if the scoped construction ship is building the specified thing
 ## scopes = { ship fleet }
@@ -1721,6 +1727,24 @@ alias[trigger:is_federation_leader] = bool
 ## scopes = { ship fleet }
 alias[trigger:is_fleet_idle] = bool
 
+### Checks if the planet/system belongs to a specific spawning cluster. The game creates one resource cluster for each RESOURCE_CLUSTER_COUNT
+## scopes = { planet galactic_object }
+alias[trigger:is_in_cluster] = resource_cluster_0
+### Checks if the planet/system belongs to a specific spawning cluster
+## scopes = { planet galactic_object }
+alias[trigger:is_in_cluster] = resource_cluster_1
+### Checks if the planet/system belongs to a specific spawning cluster
+## scopes = { planet galactic_object }
+alias[trigger:is_in_cluster] = resource_cluster_2
+### Checks if the planet/system belongs to a specific spawning cluster
+## scopes = { planet galactic_object }
+alias[trigger:is_in_cluster] = resource_cluster_3
+### Checks if the planet/system belongs to a specific spawning cluster
+## scopes = { planet galactic_object }
+alias[trigger:is_in_cluster] = resource_cluster_4
+### Checks if the planet/system belongs to a specific spawning cluster
+## scopes = { planet galactic_object }
+alias[trigger:is_in_cluster] = resource_cluster_5
 ### Checks if the planet/system belongs to a specific spawning cluster
 ## scopes = { planet galactic_object }
 alias[trigger:is_in_cluster] = value[cluster_id]
@@ -6548,9 +6572,9 @@ alias[trigger:count_visible_contracts] == int
 ## scopes = any
 alias[trigger:galaxy_radius] == int
 
-### Checks if the colony carrier has a specific flag
+### Checks if the colony carrier has a specific flag. A colony on a planet shares the flags of the planet, so both use planet_flag.
 ## scopes = { colony planet ship carrier }
-alias[trigger:has_carrier_flag] = value[carrier_flag]
+alias[trigger:has_carrier_flag] = value[planet_flag]
 
 ### Checks if the job or the group has the one of the civilian categories
 ## scopes = { pop_group }

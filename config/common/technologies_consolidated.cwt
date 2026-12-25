@@ -222,7 +222,7 @@ technology = {
 	## cardinality = 0..1
 	feature_flags = {
 		## cardinality = 0..100
-		value[feature_flag]
+		value_set[feature_flag]
 	}
 
 	## cardinality = 0..1
