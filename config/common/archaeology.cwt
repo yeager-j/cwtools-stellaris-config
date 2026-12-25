@@ -1,4 +1,5 @@
 types = {
+	## type_key_filter <> random
 	type[archaeological_site_type] = {
 		path = "game/common/archaeological_site_types"
 		path_extension = .txt

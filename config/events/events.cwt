@@ -28,6 +28,10 @@ types = {
 		subtype[diplomatic] = {
 			diplomatic = yes
 		}
+		## group = event_attribute
+		subtype[advisor] = {
+			is_advisor_event = yes
+		}
 
 		## group = event_type
 		## type_key_filter = event
@@ -173,7 +177,7 @@ event = {
 	subtype[hidden] = {
 		## severity = info
 		## cardinality = 0..1
-		title = OK
+		title = localisation
 		## severity = info
 		## cardinality = 0..1
 		desc = OK
@@ -190,8 +194,17 @@ event = {
 	}
 
 	subtype[!hidden] = {
-		title = localisation
-		desc = localisation
+		subtype[!inherited] = {
+			title = localisation
+			## cardinality = 1..inf
+			desc = localisation
+		}
+		subtype[inherited] = {
+			## cardinality = 0..1
+			title = localisation
+			## cardinality = 0..inf
+			desc = localisation
+		}
 
 		## cardinality = 0..1
 		diplomatic_title = localisation
@@ -208,26 +221,27 @@ event = {
 			show_sound = <sound_effect>
 		}
 
-		subtype[!diplomatic] = {
+		subtype[!diplomatic&!advisor&!inherited] = {
 			## cardinality = 1..inf
 			picture = <sprite>
-			## cardinality = 0..inf
-			picture = {
-				## cardinality = 0..1
-				trigger = single_alias_right[trigger_clause]
-				picture = <sprite>
-			}
 		}
-
 		subtype[diplomatic] = {
 			## cardinality = 0..inf
 			picture = <sprite>
+		}
+		subtype[advisor&!diplomatic] = {
 			## cardinality = 0..inf
-			picture = {
-				## cardinality = 0..1
-				trigger = single_alias_right[trigger_clause]
-				picture = <sprite>
-			}
+			picture = <sprite>
+		}
+		subtype[inherited&!advisor&!diplomatic] = {
+			## cardinality = 0..inf
+			picture = <sprite>
+		}
+		## cardinality = 0..inf
+		picture = {
+			## cardinality = 0..1
+			trigger = single_alias_right[trigger_clause]
+			picture = <sprite>
 		}
 
 		## cardinality = 0..inf
@@ -289,6 +303,8 @@ event = {
 		event_picture_background = <sprite>
 		## cardinality = 0..1
 		notification_event_icon = <sprite>
+		## cardinality = 0..1
+		notification_event_icon_frame = int
 
 		## cardinality = 0..inf
 		show_sound = <sound_effect>
@@ -482,6 +498,15 @@ event = {
 		custom_gui = scalar #same as previous, needs to be gui_type
 		## cardinality = 0..1
 		custom_gui_option = scalar #same as previous, needs to be gui_type
+	}
+	subtype[leader] = {
+		## cardinality = 0..1
+		pre_triggers = {
+			## cardinality = 0..1
+			has_owner = bool
+			## cardinality = 0..1
+			is_idle = bool
+		}
 	}
 	subtype[colony] = {
 		### Like trigger, but only uses certain simple triggers

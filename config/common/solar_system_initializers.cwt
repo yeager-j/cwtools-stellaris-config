@@ -165,7 +165,7 @@ celestial_body_base = {
 	## cardinality = 0..1
 	has_independent_orbital_line = bool
 
-	## cardinality = 0..1
+	## cardinality = 0..inf
 	change_orbit = int
 	#everything below this point is optional
 	## cardinality = 0..1

@@ -63,6 +63,12 @@ federation_law = {
 	## cardinality = 0..1
 	required_centralization = {
 		base = int
+		## cardinality = 0..1
+		## replace_scopes = { this = federation root = federation }
+		modifier = {
+			add = int
+			alias_name[trigger] = alias_match_left[trigger]
+		}
 	}
 	## cardinality = 0..1
 	display_level = int

@@ -17,7 +17,7 @@ portrait_sets = {
         <portrait_group>
     }
 
-    ## cardinality = 0..1
+    ## cardinality = 0..inf
     conditional_portraits = {
         ## cardinality = 0..1
         randomizable = single_alias_right[trigger_clause]

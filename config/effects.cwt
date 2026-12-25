@@ -1725,7 +1725,9 @@ alias[effect:remove_building] = <building>
 ### Adds zone to the district of the planet
 ## scopes = { colony planet ship carrier }
 alias[effect:add_zone] = {
+	## cardinality = 0..1
 	district = <district>
+	## cardinality = 0..1
 	district = int
 	zone = <zone>
 	## cardinality = 0..1
@@ -1789,6 +1791,8 @@ alias[effect:set_graphical_culture] = scope_group[target_graphical_culture]
 ### Creates a new species. The habitability trait is determined by homeworld, traits = random, traits = { ideal_planet_class = <pc_XYZ> }, traits = <trait_pc_XYZ_preference>, or else is assigned randomly.
 ## scopes = any
 alias[effect:create_species] = {
+	## cardinality = 0..1
+	set_pre_ftl = bool
 	## cardinality = 0..1
 	name = scope[any]
 	## cardinality = 0..1
@@ -2143,6 +2147,8 @@ alias[effect:create_country] = {
 ### Creates a rebellion
 ## scopes = { colony planet ship carrier }
 alias[effect:create_rebels] = {
+	## cardinality = 0..1
+	nomadic = scope[country]
 	## cardinality = 0..1
 	alias_name[name] = alias_match_left[name]
 	## cardinality = 0..1
@@ -2927,6 +2933,8 @@ alias[effect:copy_ethos_and_authority] = scope_group[target_country]
 ### Creates a new ambient object
 ## scopes = any
 alias[effect:create_ambient_object] = {
+	## cardinality = 0..1
+	appear_state = enum[model_state]
 	type = <ambient_object>
 	## cardinality = 0..1
 	location = scope_group[spatial_object]
@@ -3086,6 +3094,8 @@ single_alias[fleet_settings] = {
 ### Creates a message, can take multiple variables
 ## scopes = any
 alias[effect:create_message] = {
+	## cardinality = 0..1
+	onclick = enum[message_destination]
 	type = <message_type>
 	## cardinality = 0..1
 	localization = localisation
@@ -3225,6 +3235,12 @@ alias[effect:create_research_station] = {
 ### Creates a new saved leader for the scoped country with a lookup key
 ## scopes = { country }
 alias[effect:create_saved_leader] = {
+	## cardinality = 0..1
+	tier = <leader_tier>
+	## cardinality = 0..1
+	custom_description = localisation
+	## cardinality = 0..1
+	randomize_traits = bool
 	key = value_set[saved_leader]
 	## cardinality = 0..1
 	creator = scope_group[target_country]
@@ -4036,7 +4052,7 @@ alias[effect:stop_crisis_sound] = yes
 alias[effect:switch] = {
 	trigger = alias_keys_field[trigger]
 	## cardinality = 0..inf
-	scalar = single_alias_right[effect_clause]
+	scalar == single_alias_right[effect_clause]
 	## cardinality = 0..1
 	default = single_alias_right[effect_clause]
 }
@@ -4501,6 +4517,7 @@ alias[effect:set_free_migration] = bool
 ### Please don't use outside law on_enact, functional effect! Use set_federation_law and has_federation_law instead.
 ## scopes = { federation }
 alias[effect:set_federation_settings] = {
+	## cardinality = 1..inf
 	enum[federation_setting] = bool
 }
 
@@ -10413,6 +10430,7 @@ alias[effect:create_balanced_fleet] = {
 	## cardinality = 0..1
 	can_overflow = bool
 	### optional; if omitted, uses the country's own designs
+	## cardinality = 0..1
 	ship_designs = {
 		## cardinality = 0..inf
 		localisation

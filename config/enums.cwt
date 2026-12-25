@@ -418,6 +418,7 @@ enums = {
 		mia_fleet_eaten
 	}
 	enum[range_components] = {
+		weapon_and_strike_craft
 		weapon
 		strike_craft
 	}
@@ -502,6 +503,11 @@ enums = {
 		inside_gravity_well
 		outside_gravity_well
 		around_planet
+	}
+	enum[message_destination] = {
+		government
+		ideologies
+		edicts_and_policies
 	}
 	enum[onclick] = {
 		market

@@ -1,5 +1,6 @@
 enums = {
 	enum[dlc] = {
+		"Willpower"
 		"Plantoids Species Pack"
 		"Utopia"
 		"Synthetic Dawn Story Pack"

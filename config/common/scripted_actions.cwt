@@ -120,6 +120,7 @@ scripted_action = {
     on_cancelled = <on_action>
 
     ### loc key for the activity string to show on fleet UI. "NAME" loc parameter gives target localized name
+    ## cardinality = 0..1
     activity_key = localisation
 
     ### loc key for the progress string to show on fleet UI. "PROGRESS" loc parameter gives current progress percentage
@@ -208,6 +209,8 @@ scripted_action = {
     ### accepts triggered costs, with scope this : target object and from : user object
     ## cardinality = 0..1
     cost = {
+        ## cardinality = 0..1
+        mult = value_field
         ## cardinality = 0..inf
         <resource> = int
     }

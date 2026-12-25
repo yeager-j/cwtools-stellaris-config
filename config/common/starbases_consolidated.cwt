@@ -37,6 +37,8 @@ types = {
 
 ## replace_scopes = { this = starbase root = starbase from = country }
 starbase_building = {
+	## cardinality = 0..1
+	name = localisation
 	icon = <sprite>
 	icon = {
 	    icon = <sprite>

@@ -59,7 +59,7 @@ alias[trigger:relative_power] = {
 	who = scope[federation]
 	## cardinality = 0..1
 	category = enum[relative_power_category]
-	value = enum[relative_power_value]
+	value == enum[relative_power_value]
 }
 
 ### Checks if the country has a specific election type
@@ -1597,7 +1597,7 @@ alias[trigger:has_starbase_module] = <starbase_module>
 
 ### Compares the starbase ship size
 ## scopes = { starbase }
-alias[trigger:has_starbase_size] = <ship_size.starbase>
+alias[trigger:has_starbase_size] == <ship_size.starbase>
 
 ### Checks the current status of the scoped ship or fleet.
 ## scopes = { ship fleet }
@@ -1649,7 +1649,7 @@ alias[trigger:intel_level] = enum[intel_level]
 ### Checks the country's intel level of target system
 ## scopes = { country }
 alias[trigger:intel_level] = {
-	level = enum[intel_level]
+	level == enum[intel_level]
 	system = scope[system]
 }
 
@@ -2713,7 +2713,7 @@ alias[trigger:is_harming_relations_with] = scope_group[target_country]
 ## scopes = { country }
 alias[trigger:opinion_level] = {
 	who = scope_group[target_country]
-	level = enum[opinion_level]
+	level == enum[opinion_level]
 }
 
 ### Check if the species in the scope is a robot species or not
@@ -3570,7 +3570,7 @@ alias[trigger:has_awareness] == int_value_field
 
 ### Checks the country's awareness level if it's pre-FTL
 ## scopes = { country }
-alias[trigger:current_awareness_level] = enum[awareness_level]
+alias[trigger:current_awareness_level] == enum[awareness_level]
 
 enums = {
 	enum[awareness_level] = {
@@ -6694,7 +6694,7 @@ alias[trigger:num_waystation_pacts] == int_value_field
 ## scopes = { country }
 alias[trigger:resource_stockpile_percent] = {
 	resource = <resource>
-	value = value_field[0.0..1.0]
+	value == value_field[0.0..1.0]
 }
 
 ### Checks the number of starbases in the same waystation network as the scoped starbase
