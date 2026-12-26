@@ -569,7 +569,7 @@ alias[effect:set_faction_properties] = {
 }
 
 ### Sets an arbitrarily-named flag on the scoped planet. Also valid in colony/carrier/ship scope, where it writes the colony carrier's flags.
-## scopes = { planet ship colony }
+## scopes = { planet ship colony carrier }
 alias[effect:set_planet_flag] = value_set[planet_flag]
 
 ### Sets an arbitrarily-named flag on the scoped colony carrier (Note: Colony doesn't store flags. Using any of the carrier_flag effects/triggers in colony scope will access flags in the colony carrier instead.)
@@ -662,7 +662,7 @@ alias[effect:set_agreement_flag] = value_set[agreement_flag]
 alias[effect:remove_country_flag] = value[country_flag]
 
 ### Removes a flag from the scoped planet. Also valid in colony/carrier/ship scope, where it removes from the colony carrier's flags.
-## scopes = { planet ship colony }
+## scopes = { planet ship colony carrier }
 ## severity = warning
 alias[effect:remove_planet_flag] = value[planet_flag]
 
@@ -782,7 +782,7 @@ alias[effect:set_timed_country_flag] = {
 }
 
 ### Sets an arbitrarily-named flag on the scoped planet for a set duration. Also valid in colony/carrier/ship scope, where it writes the colony carrier's flags.
-## scopes = { planet ship colony }
+## scopes = { planet ship colony carrier }
 alias[effect:set_timed_planet_flag] = {
 	flag = value_set[planet_flag]
 	enum[days_months_year] = int_value_field
