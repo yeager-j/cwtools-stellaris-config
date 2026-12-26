@@ -344,8 +344,8 @@ on_actions = {
 
 	### A planet has begun the colonization process.
 	### Scope = Planet
-	## replace_scopes = { this = carrier root = planet }
-	## event_type = carrier
+	## replace_scopes = { this = planet root = planet }
+	## event_type = planet
 	on_colonization_started
 
 	### A planet has been colonized.
@@ -355,7 +355,7 @@ on_actions = {
 	on_colonized
 
 	### A colony has been destroyed. Called just before owner and controller is cleared
-	### Scope = Planet
+	### Scope = Planet or Ship
 	## replace_scopes = { this = carrier root = carrier }
 	## event_type = carrier
 	on_colony_destroyed
@@ -637,23 +637,23 @@ on_actions = {
 
 	### Planet has changed planet class in whatever way. Note that this is also called during galaxy creation in some places.
 	### This = Planet
-	## replace_scopes = { this = carrier root = carrier }
-	## event_type = carrier
+	## replace_scopes = { this = planet root = planet }
+	## event_type = planet
 	on_planet_class_changed
 
 	### Planet has taken damage from orbital bombardment - Damage is applied daily
 	### This = Planet
 	### From = Bombarder (country)
 	### local_devastation = variable of daily devastation
-	## replace_scopes = { this = carrier root = carrier from = country }
-	## event_type = carrier
+	## replace_scopes = { this = planet root = planet from = country }
+	## event_type = planet
 	on_planet_bombarded
 
 	### Colony has reached 0 pops from orbital bombardment
-	### This = Planet
+	### This = Colony
 	### From = Bombarder
-	## replace_scopes = { this = carrier root = carrier from = country }
-	## event_type = carrier
+	## replace_scopes = { this = colony root = colony from = country }
+	## event_type = colony
 	on_colony_zero_pops
 
 	### Planet has taken damage from ground combat - Damage is applied daily
@@ -665,10 +665,10 @@ on_actions = {
 	on_ground_combat_devastation
 
 	### Colony has reached 0 pops from collateral damage
-	### This = Planet
+	### This = Colony
 	### From = Army owner
-	## replace_scopes = { this = carrier root = carrier from = country }
-	## event_type = carrier
+	## replace_scopes = { this = colony root = colony from = country }
+	## event_type = colony
 	on_colony_zero_pops_ground_combat
 
 	### Planet has reached a new ascension tier.
@@ -1026,9 +1026,9 @@ on_actions = {
 	on_army_killed_no_combat
 
 	### A building construction has been completed.
-	### This = Planet
-	## replace_scopes = { this = carrier root = carrier }
-	## event_type = carrier
+	### This = Colony
+	## replace_scopes = { this = colony root = colony }
+	## event_type = colony
 	on_building_complete
 
 	### A building construction has been queued.
@@ -1062,9 +1062,9 @@ on_actions = {
 	on_building_repaired
 
 	### A district construction has been completed.
-	### This = Planet
-	## replace_scopes = { this = carrier root = carrier }
-	## event_type = carrier
+	### This = Colony
+	## replace_scopes = { this = colony root = colony }
+	## event_type = colony
 	on_district_complete
 
 	### A zone construction has been completed.
@@ -1218,12 +1218,12 @@ on_actions = {
 	on_pop_assembly
 
 	### A pop has finished purging
-	### This = Planet scope
+	### This = Colony scope
 	### From = Country
 	### FromFrom = Pop group
 	### local_pop_amount = variable of how many pops were purged
-	## replace_scopes = { this = carrier root = carrier from = country fromfrom = pop_group }
-	## event_type = carrier
+	## replace_scopes = { this = colony root = colony from = country fromfrom = pop_group }
+	## event_type = colony
 	on_pop_purged
 
 	### A pop has been displaced
@@ -1237,9 +1237,9 @@ on_actions = {
 
 	### Initial rebels manage to take control of the planet, happens before the new owner is set, after the war is created.
 	### This = Rebel Country
-	### From = Planet
+	### From = Colony
 	### FromFrom = War
-	## replace_scopes = { this = country root = country from = planet fromfrom = war }
+	## replace_scopes = { this = country root = country from = colony fromfrom = war }
 	## event_type = country
 	on_rebels_take_planet
 
@@ -1266,13 +1266,13 @@ on_actions = {
 	## event_type = carrier
 	on_colony_transfer
 
-	### Fired whenever a new owner is set for a planet, and the planet was aggressively conquered
+	### Fired whenever a new owner is set for a colony, and the colony was aggressively conquered
 	### NOTE: fired in ADDITION to on_planet_transfer
-	### This = Planet scope
+	### This = Colony scope
 	### From = Country scope (new owner)
 	### FromFrom = Former Owner
-	## replace_scopes = { this = carrier root = carrier from = country fromfrom = country }
-	## event_type = carrier
+	## replace_scopes = { this = colony root = colony from = country fromfrom = country }
+	## event_type = colony
 	on_colony_conquer
 
 	### You have changed the location of your capital. Also called when a country's capital is first set e.g. during galaxy creation (but then FROM is not set)
@@ -1465,9 +1465,9 @@ on_actions = {
 	## event_type = carrier
 	on_colony_25_years_old
 
-	### Fires for each planet every month (counting up from colonisation date, includes home planet)
-	## replace_scopes = { this = carrier root = carrier }
-	## event_type = carrier
+	### Fires for each colony every month (counting up from colonisation date, includes home planet)
+	## replace_scopes = { this = colony root = colony }
+	## event_type = colony
 	on_colony_monthly_pulse
 
 	### Fires for each planet every year (counting up from colonisation date, includes home planet)
@@ -2252,8 +2252,8 @@ on_actions = {
 	## event_type = situation
 	on_breach_the_shroud_situation_random_chaotic_events_list
 
-	## replace_scopes = { this = any root = any }
-	## event_type = scopeless
+	## replace_scopes = { this = country root = country }
+	## event_type = country
 	on_galaxy_map_during_tutorial
 
 	### A Gravity Snare was sent by a science fleet
@@ -2280,7 +2280,7 @@ on_actions = {
 	### This = Starbase
 	### From = Previous Owner Country
 	## replace_scopes = { this = starbase root = starbase from = country }
-	## event_type = country
+	## event_type = starbase
 	on_waystation_lost
 
 	### A specimen has been acquired
@@ -2595,16 +2595,16 @@ on_actions = {
 	# Similarly, the _unqueued on_actions fire even if you cancel the order while the weapon is on the wind-up to fire
 	# They use the same scopes as the standard events
 
-	## replace_scopes = { this = carrier root = carrier from = fleet }
-	## event_type = carrier
+	## replace_scopes = { this = planet root = planet from = fleet }
+	## event_type = planet
 	on_destroy_planet_with_<component_template.planet_killer>
 
-	## replace_scopes = { this = carrier root = carrier from = fleet }
-	## event_type = carrier
+	## replace_scopes = { this = planet root = planet from = fleet }
+	## event_type = planet
 	on_destroy_planet_with_<component_template.planet_killer>_queued
 
-	## replace_scopes = { this = carrier root = carrier from = fleet }
-	## event_type = carrier
+	## replace_scopes = { this = planet root = planet from = fleet }
+	## event_type = planet
 	on_destroy_planet_with_<component_template.planet_killer>_unqueued
 
 	# endregion
