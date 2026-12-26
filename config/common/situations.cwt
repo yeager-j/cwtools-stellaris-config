@@ -8,14 +8,22 @@ types = {
         subtype[dynamic_progress] = {
             total_progress = {}
         }
+		subtype[default_desc] = {
+			## cardinality = 0..0
+			desc = scalar
+			## cardinality = 0..0
+			desc = {}
+		}
 		localisation = {
 			## required
 			name = "$"
 			type_name = "$_type"
 			title ="$"
 			title = title
-			desc = "$_desc"
 			desc = desc
+			subtype[default_desc] = {
+				desc = "$_desc"
+			}
 			## optional
 			active_tooltip = active_tooltip
 		}

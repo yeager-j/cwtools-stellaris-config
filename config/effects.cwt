@@ -3360,7 +3360,7 @@ alias[effect:create_ship] = {
 ### Creates a new ship design for use with last_created_design target
 ## scopes = any
 alias[effect:create_ship_design] = {
-	design = localisation
+	design = <global_ship_design>
 }
 
 ### Trigger an assertion to stop the debugger when encountering this effect; argument is ignored
