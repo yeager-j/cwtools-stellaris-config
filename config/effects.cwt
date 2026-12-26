@@ -2817,6 +2817,8 @@ alias[effect:auto_follow_fleet] = {
 ## scopes = { ship fleet }
 alias[effect:auto_move_to_planet] = {
 	target = scope[planet]
+	# A colony supplies its planet only when its carrier is a planet.
+	target = scope[colony]
 	target = scope[galactic_object]
 	clear_auto_move_on_arrival = bool
 	## cardinality = 0..1
