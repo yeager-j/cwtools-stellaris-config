@@ -4875,7 +4875,7 @@ alias[trigger:count_followed_ideology] = {
 
 ### Iterate through every country emitting an Ideology into the scoped system, including those losing the reach conflict - checks whether the enclosed triggers return true for any of them
 ## scopes = { galactic_object }
-## push_scope = ideology
+## push_scope = country
 alias[trigger:any_ideology_emitter_country] = single_alias_right[trigger_clause]
 
 ### Iterate through every country emitting an Ideology into the scoped system, including those losing the reach conflict - checks whether the enclosed triggers return true for X/all of them
