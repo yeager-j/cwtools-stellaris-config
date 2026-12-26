@@ -5193,7 +5193,33 @@ alias[effect:add_blocker] = {
 ## scopes = { megastructure country pop_group fleet galactic_object leader army ambient_object species bypass pop_faction war federation starbase deposit sector archaeological_site first_contact spy_network espionage_operation espionage_asset agreement situation astral_rift ship_growth_stage colony planet ship carrier }
 alias[effect:set_saved_date] = {
 	### Refer to this in locs; note: this is actually a <country/whatever>_flag
-	key = value_set[variable] # TODO actually a flag of the current scope type, currently threat as a variable
+	key = value_set[variable]
+	### The flag belongs to the scoped object. The scope decides which of these kinds applies.
+	key = value_set[country_flag]
+	key = value_set[planet_flag]
+	key = value_set[star_flag]
+	key = value_set[pop_group_flag]
+	key = value_set[fleet_flag]
+	key = value_set[ship_flag]
+	key = value_set[leader_flag]
+	key = value_set[army_flag]
+	key = value_set[ambient_object_flag]
+	key = value_set[species_flag]
+	key = value_set[megastructure_flag]
+	key = value_set[pop_faction_flag]
+	key = value_set[war_flag]
+	key = value_set[federation_flag]
+	key = value_set[starbase_flag]
+	key = value_set[deposit_flag]
+	key = value_set[sector_flag]
+	key = value_set[archaeology_flag]
+	key = value_set[first_contact_flag]
+	key = value_set[spynetwork_flag]
+	key = value_set[espionage_operation_flag]
+	key = value_set[espionage_asset_flag]
+	key = value_set[agreement_flag]
+	key = value_set[situation_flag]
+	key = value_set[astral_rift_flag]
 	## cardinality = 0..1
 	### Time until the date you wish to save. Default is present
 	days_from_present = int_value_field
