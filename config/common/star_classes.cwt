@@ -58,6 +58,7 @@ star_class = {
 	#### Image from gfx/portraits/arkships/ships used in portrait background for arkships
 	####
 	## cardinality = 1..1
+	## severity = warning
 	arkship_picture = icon[gfx/portraits/arkships/stars]
 
 }

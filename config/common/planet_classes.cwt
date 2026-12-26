@@ -14,7 +14,6 @@ types = {
 			star = no
 		}
 		subtype[habitable_planet] = {
-			## cardinality = 0..1
 			colonizable = yes
 		}
 		subtype[unhabitable_ringworld] = {
@@ -78,8 +77,15 @@ planet_class = {
 	fixed_entity_scale = bool
 	## cardinality = 0..1
 	icon = <sprite>
-	## cardinality = 1..1
-	icon_large = <sprite>
+	subtype[habitable_planet] = {
+		### Required when colonizable = yes
+		## cardinality = 1..1
+		icon_large = <sprite>
+	}
+	subtype[!habitable_planet] = {
+		## cardinality = 0..1
+		icon_large = <sprite>
+	}
 
 	## cardinality = 0..inf
 	conditional_icon = {

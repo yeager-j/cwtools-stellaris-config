@@ -156,6 +156,7 @@ building = {
 	allow = single_alias_right[trigger_clause]
 
 	subtype[capital] = {
+		## severity = warning
 		capital_tier = int
 	}
 
