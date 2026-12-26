@@ -1,0 +1,49 @@
+# Names that the game program sets. No script effect declares them.
+values = {
+	value[variable] = {
+		### Resources paid for the queued item, in on_queued, on_unqueued and similar effects
+		# common/buildings/00_example.txt:195 and common/zones/99_HOW_TO_ZONE.txt:165 (4.6.2)
+		local_spent_<resource>
+
+		### The current tier of a tenet
+		# common/ideologies/tenets/00_tenets.txt:7-9 (4.6.2)
+		local_tenet_tier
+
+		### How many stacks of a diplomatic action are proposed
+		# DIPLOMATIC_ACTION_STACKS_COUNTER_NAME, common/defines/00_defines.txt:1773 (4.6.2)
+		local_stacks_counter
+
+		### How many pops grew, were assembled, purged, displaced or resettled
+		# common/on_actions/00_on_actions.txt:2309, 3351-3442 (4.6.2)
+		local_pop_amount
+
+		### The size of a trait icon: 0 is small, 1 is medium and 2 is large
+		# common/inline_scripts/trait/icon_subclass.txt:1 and the game program (4.6.2)
+		local_size_option
+
+		### Intel on an ideology from the add_ideological_intel console command, read as ideology_intel_cheat_@<ideology>
+		# common/inline_scripts/ideologies/ideology_common_data.txt:283 and the game program (4.6.2)
+		ideology_intel_cheat_
+	}
+	value[country_flag] = {
+		# Set by the game program (4.6.2). Read in common/achievements.txt:146-197 and common/war_goals/00_war_goals.txt:876
+		released_empire
+		has_uplifted_species
+		has_modified_species
+		has_conquer_other_homeworld
+		has_negotiated_trade_deal
+
+		# FAILED_EMERGENCY_FUND_CONTRIBUTION_FLAG, common/defines/00_defines.txt:1580 (4.6.2)
+		failed_fund_contribution
+		# SPECIMEN_TRADE, common/defines/00_defines.txt:2978 (4.6.2)
+		has_already_traded_specimens
+	}
+	value[planet_flag] = {
+		# CULTURAL_ENVOY_CONVERT_IN_PROGRESS_FLAG, common/defines/00_defines.txt:1789 (4.6.2)
+		cultural_envoy_convert_in_progress
+	}
+	value[fleet_flag] = {
+		# CULTURAL_ENVOY_FLEET_CONVERTING_FLAG, common/defines/00_defines.txt:1790 (4.6.2)
+		cultural_envoy_fleet_converting
+	}
+}
