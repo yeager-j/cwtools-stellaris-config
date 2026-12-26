@@ -371,8 +371,9 @@ ship_size = {
 		encamped = <sprite>
 	}
 
+	### The start of the keys `<prefix>_title`, `<prefix>_value` and `<prefix>_tt`
 	## cardinality = 0..1
-	custom_state_loc_prefix = localisation
+	custom_state_loc_prefix = scalar
 
 	## cardinality = 0..1
 	is_bio_ship = bool
@@ -527,8 +528,9 @@ ship_size = {
 		## cardinality = 0..1
 		custom_class_text_color = <text_color>
 
+		### The start of the keys `<prefix>_title`, `<prefix>_value` and `<prefix>_tt`
 		## cardinality = 0..1
-		custom_state_loc_prefix = localisation
+		custom_state_loc_prefix = scalar
 	}
 
 	subtype[hero_ship] = {

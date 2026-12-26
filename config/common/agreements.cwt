@@ -8,6 +8,10 @@ types = {
 		subtype[discrete] = {
 			term_type = discrete
 		}
+		subtype[hidden_discrete] = {
+			hidden = yes
+			term_type = discrete
+		}
 		subtype[discrete_number] = {
 			term_type = discrete_number
 		}
@@ -41,9 +45,28 @@ types = {
 		subtype[resource] = {
 			term = <agreement_term.resource>
 		}
+		subtype[hidden_discrete] = {
+			term = <agreement_term.hidden_discrete>
+		}
+		subtype[no_modifier] = {
+			## cardinality = 0..0
+			owner_modifier = {}
+			## cardinality = 0..0
+			unique_owner_modifier = {}
+			## cardinality = 0..0
+			target_modifier = {}
+			## cardinality = 0..0
+			unique_target_modifier = {}
+		}
 		localisation = {
-			name = "$"
-			subtype[!resource] = {
+			subtype[!hidden_discrete] = {
+				name = "$"
+			}
+			# The game names the source of a modifier
+			subtype[hidden_discrete&!no_modifier] = {
+				name = "$"
+			}
+			subtype[!resource&!hidden_discrete] = {
 				desc = "$_desc"
 				## optional
 				tooltip = "$_tooltip"

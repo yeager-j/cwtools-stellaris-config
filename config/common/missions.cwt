@@ -33,7 +33,9 @@ types = {
         path_extension = .txt
         localisation = {
             name = "$"
-            short = "$_short"
+            subtype[issue_list] = {
+                short = "$_short"
+            }
         }
         images = {
             map_icon = map_icon
@@ -42,6 +44,10 @@ types = {
         }
         subtype[contract] = {
             is_contract = yes
+        }
+        subtype[issue_list] = {
+            is_contract = yes
+            show_in_issue_list = yes
         }
     }
 }

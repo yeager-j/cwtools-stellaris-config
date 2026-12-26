@@ -20,7 +20,8 @@ alias[trigger:<scripted_trigger>] = {
 ### Evaluates the triggers if the display_triggers of the limit are met
 ## scopes = any
 alias[trigger:if] = {
-	## cardinality = ~1..1
+	### Without a limit, the block always applies
+	## cardinality = 0..1
 	limit = single_alias_right[trigger_clause]
 	alias_name[trigger] = alias_match_left[trigger]
 }
@@ -29,7 +30,8 @@ alias[trigger:if] = {
 ### if = { limit = { <display_triggers> } <triggers> }
 ## scopes = any
 alias[trigger:else_if] = {
-	## cardinality = ~1..1
+	### Without a limit, the block always applies
+	## cardinality = 0..1
 	limit = single_alias_right[trigger_clause]
 	alias_name[trigger] = alias_match_left[trigger]
 }
@@ -268,6 +270,8 @@ alias[trigger:pop_ethic_amount] = {
 	## cardinality = 0..1
 	ethic = <ethic>
 	## cardinality = 0..1
+	ethic != <ethic>
+	## cardinality = 0..1
 	amount == int_value_field
 	## cardinality = 0..1
 	percentage == value_field[0.0..1.0]
@@ -280,6 +284,8 @@ alias[trigger:pop_ethic_percentage] = {
 	limit = single_alias_right[trigger_clause]
 	## cardinality = 0..1
 	ethic = <ethic>
+	## cardinality = 0..1
+	ethic != <ethic>
 	## cardinality = 0..1
 	amount == int_value_field
 	## cardinality = 0..1
@@ -2140,6 +2146,8 @@ alias[trigger:count_starbase_modules] = {
 	## cardinality = 0..1
 	type = <starbase_module>
 	## cardinality = 0..1
+	type != <starbase_module>
+	## cardinality = 0..1
 	include_being_constructed = bool
 }
 
@@ -2150,6 +2158,8 @@ alias[trigger:count_starbase_buildings] = {
 	count == int_value_field
 	## cardinality = 0..1
 	type = <starbase_building>
+	## cardinality = 0..1
+	type != <starbase_building>
 	## cardinality = 0..1
 	include_being_constructed = bool
 }

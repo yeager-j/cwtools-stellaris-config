@@ -110,7 +110,8 @@ zone = {
         <building>
     }
 
-    ## cardinality = 0..~1
+    ### Repeated blocks add up
+    ## cardinality = 0..inf
     included_building_sets = {
         ## cardinality = 0..inf
         value[building_set]
