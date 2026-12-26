@@ -4235,7 +4235,7 @@ alias[trigger:is_most_attracted_ethic] = <ethic>
 
 ### Checks if the scoped country is affected by the target ideology, which requires having established communications with one of its adopters.
 ## scopes = { country }
-alias[trigger:is_affected_by_ideology] = scope[country]
+alias[trigger:is_affected_by_ideology] = scope[ideology]
 
 ### Returns the summed ideological reach of the given ideology's emitters that pass the optional limit.
 ## scopes = { starbase }

@@ -283,6 +283,8 @@ event = {
 			## cardinality = 0..1
 			planet_background = scope[planet]
 			## cardinality = 0..1
+			planet_background = scope[colony]
+			## cardinality = 0..1
 			planet_background = scope[ship]
 			## cardinality = 0..1
 			planet_background = scope[carrier]
@@ -300,6 +302,8 @@ event = {
 			city_level = scope[species]
 			## cardinality = 0..1
 			city_level = scope[planet]
+			## cardinality = 0..1
+			city_level = scope[colony]
 			### default: yes
 			## cardinality = 0..1
 			tooltip = bool
