@@ -2296,6 +2296,10 @@ alias[trigger:planet_devastation] == value_field[0.0..100.0]
 ## scopes = { pop_group }
 alias[trigger:is_pop_category] = <pop_category>
 
+### Checks if the pop group has any pop category. Pops that never got a job have none
+## scopes = { pop_group }
+alias[trigger:has_pop_category] = bool
+
 ### Checks if scoped country won the game
 ## scopes = { country }
 alias[trigger:won_the_game] = bool

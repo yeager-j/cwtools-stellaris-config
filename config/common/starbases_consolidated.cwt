@@ -538,6 +538,9 @@ starbase_level = {
 	#### Use the Wayline UI for the outliner instead of the Starbase UI.
 	## cardinality = 0..1
 	is_waystation = bool
+	#### Default yes. If yes, armies cannot land on planets in the system while this starbase is hostile and active.
+	## cardinality = 0..1
+	prevents_army_landing = bool
 	## cardinality = 0..1
 	next_level = <starbase_level>
 	## cardinality = 0..1

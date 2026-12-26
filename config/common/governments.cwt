@@ -704,6 +704,8 @@ alias[government_trigger:authority] = {
 		value = <authority>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -713,6 +715,8 @@ alias[government_trigger:authority] = {
 		value = <authority>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:country_type] = {
@@ -736,6 +740,8 @@ alias[government_trigger:country_type] = {
 		value = <country_type>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -746,6 +752,8 @@ alias[government_trigger:country_type] = {
 		value = <country_type>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:ethics] = {
@@ -769,6 +777,8 @@ alias[government_trigger:ethics] = {
 		value = <ethic>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -779,6 +789,8 @@ alias[government_trigger:ethics] = {
 		value = <ethic>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:civics] = {
@@ -804,6 +816,8 @@ alias[government_trigger:civics] = {
 		value = <civic_or_origin.civic>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -814,6 +828,8 @@ alias[government_trigger:civics] = {
 		value = <civic_or_origin.civic>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:origin] = {
@@ -837,6 +853,8 @@ alias[government_trigger:origin] = {
 		value = <civic_or_origin.origin>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -847,6 +865,8 @@ alias[government_trigger:origin] = {
 		value = <civic_or_origin.origin>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:traits] = {
@@ -870,6 +890,8 @@ alias[government_trigger:traits] = {
 		value = <trait.species_trait>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -880,6 +902,8 @@ alias[government_trigger:traits] = {
 		value = <trait.species_trait>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:species_class] = {
@@ -903,6 +927,8 @@ alias[government_trigger:species_class] = {
 		value = <species_class>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -913,6 +939,8 @@ alias[government_trigger:species_class] = {
 		value = <species_class>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:species_archetype] = {
@@ -936,6 +964,8 @@ alias[government_trigger:species_archetype] = {
 		value = <species_archetype>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -946,6 +976,8 @@ alias[government_trigger:species_archetype] = {
 		value = <species_archetype>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:preferred_planet_class] = {
@@ -969,6 +1001,8 @@ alias[government_trigger:preferred_planet_class] = {
 		value = <planet_class>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 	## cardinality = 0..inf
 	NOR = {
@@ -979,6 +1013,8 @@ alias[government_trigger:preferred_planet_class] = {
 		value = <planet_class>
 		## cardinality = 0..1
 		show_at_empire_creation = bool
+		## cardinality = 0..1
+		show_if_met = bool
 	}
 }
 alias[government_trigger:OR] = {
@@ -990,6 +1026,14 @@ alias[government_trigger:OR] = {
 }
 alias[government_trigger:AND] = {
 	alias_name[government_trigger] = alias_match_left[government_trigger]
+	### Fails when the trigger is false or when there is no country
+	## cardinality = 0..1
+	## replace_scopes = { this = country root = country }
+	country_trigger = single_alias_right[trigger_clause]
+	## cardinality = 0..1
+	show_if_trigger_false = bool
+	## cardinality = 0..1
+	show_trigger_if_true = bool
 	## cardinality = 0..1
 	text = localisation
 	## cardinality = 0..1

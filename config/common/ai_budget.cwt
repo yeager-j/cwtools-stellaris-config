@@ -12,6 +12,10 @@ ai_budget = {
 	type = upkeep
 	category = <economic_category>
 
+	### The AI skips the entry unless an active edict, or an edict it would select, costs this resource. AI countries only.
+	## cardinality = 0..1
+	require_usable_edict = bool
+
 	potential = single_alias_right[trigger_clause]
 
 	### The fraction of total income that should be spent on this
