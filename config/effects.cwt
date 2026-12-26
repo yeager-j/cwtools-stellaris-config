@@ -5100,7 +5100,7 @@ alias[effect:export_resource_produce_to_variable] = {
 }
 
 ### Exports the value of a specified modifier in the current scope to a specified variable.
-## scopes = { megastructure country pop_group fleet galactic_object leader army species pop_faction planet ship carrier }
+## scopes = { megastructure country pop_group fleet galactic_object leader army species pop_faction planet ship carrier colony }
 alias[effect:export_modifier_to_variable] = {
 	modifier = alias_keys_field[modifier]
 	variable = value_set[variable]
