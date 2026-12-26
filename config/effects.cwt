@@ -1067,6 +1067,13 @@ alias[effect:change_government] = {
 	## cardinality = 0..1
 	remove_invalid_civics = yes
 }
+### Keep the current civics and add one. Drops conflicting removable civics, then the lowest AI-weighted ones while over budget
+## scopes = { country }
+alias[effect:change_government] = {
+	## cardinality = 0..1
+	authority = <authority>
+	add_civic = <civic_or_origin.civic>
+}
 
 #ideally, "heir" should only be if type = ruler
 
@@ -2114,6 +2121,8 @@ alias[effect:create_country] = {
 	flag = scope_group[target_country]
 	## cardinality = 0..1
 	flag = random
+	## cardinality = 0..1
+	flag = none
 	## cardinality = 0..1
 	flag = single_alias_right[empire_flag]
 
@@ -3202,6 +3211,10 @@ alias[effect:create_point_of_interest] = {
 alias[effect:create_pop_group] = {
 	## cardinality = 0..1
 	species = scope_group[target_species]
+	## cardinality = 0..1
+	species = last_created
+	## cardinality = 0..1
+	species = random
 	## cardinality = 0..1
 	pop_group = scope[pop_group]
 	## cardinality = 0..1
@@ -10771,6 +10784,17 @@ alias[effect:move_camera_to] = {
 ### Makes the scoped faction carry the target ideology. 'none' unsets the faction ideology.
 ## scopes = { pop_faction }
 alias[effect:set_faction_ideology] = scope[ideology]
+
+### Switch a number of pops in the scoped pop group from one ideology's faction to another's
+## scopes = { pop_group }
+alias[effect:switch_to_ideology] = {
+	from = scope[ideology]
+	to = scope[ideology]
+	## cardinality = 0..1
+	amount = int_value_field
+	## cardinality = 0..1
+	percentage = value_field[0.0..1.0]
+}
 
 ### Makes the scoped faction carry the target ideology. 'none' unsets the faction ideology.
 ## scopes = { pop_faction }

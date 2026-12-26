@@ -132,6 +132,9 @@ building = {
 	## cardinality = 0..1
 	can_demolish = bool
 	## cardinality = 0..1
+	## replace_scopes = { this = colony root = colony }
+	can_demolish = single_alias_right[trigger_clause]
+	## cardinality = 0..1
 	can_be_ruined = bool
 	## cardinality = 0..1
 	can_be_disabled = bool
