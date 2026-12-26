@@ -1212,7 +1212,7 @@ alias[effect:damage_ship] = int_value_field
 alias[effect:damage_ship] = {
 	amount = int_value_field
 	## cardinality = 1..1
-	attacker = scope[fleet]
+	attacker = scope[ship]
 	## cardinality = 1..1
 	attacker = scope[country]
 }
@@ -1569,7 +1569,7 @@ alias[effect:declare_war] = {
 ## scopes = { country }
 alias[effect:add_static_war_exhaustion] = {
 	attacker = scope_group[target_country]
-	location = scope[planet] #target planet was omitted here
+	location = scope_group[carrier]
 	value_for_planet_destruction = value_field[0.0..1.0]
 }
 
