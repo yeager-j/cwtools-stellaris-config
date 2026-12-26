@@ -4089,11 +4089,11 @@ alias[trigger:any_owned_species] = single_alias_right[trigger_clause]
 alias[trigger:any_enslaved_species] = single_alias_right[trigger_clause]
 
 ###  Checks which overclock mode the scoped megastructure is currently using.
-## scopes = { country no_scope }
+## scopes = { megastructure }
 alias[trigger:has_overclock] = <megastructure_overclock_type>
 
 ### Checks whether the scoped megastructure is still inside its overclock_cooldown and so cannot change mode yet.
-## scopes = { country no_scope }
+## scopes = { megastructure }
 alias[trigger:has_overclock_cooldown] = bool
 
 ### Checks the average ethics divergence on the planet, i.e. num of pops not of the country's ethics / total num of pops. False on a colony with no pops, whatever the comparison
