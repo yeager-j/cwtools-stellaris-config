@@ -1233,8 +1233,8 @@ alias[effect:add_experience] = int_value_field
 ## scopes = { leader }
 alias[effect:recruitable] = bool
 
-### Assigns target leader to the scoped country/fleet/army/pop_group faction/sector
-## scopes = { country fleet army colony }
+### Assigns target leader to the scoped object
+## scopes = { planet country ship fleet army colony carrier }
 alias[effect:assign_leader] = scope_group[target_leader]
 
 ### Unassigns scoped leader from their post or unassigns leader from the scoped planet/ship/fleet/army
@@ -2465,6 +2465,7 @@ alias[effect:modify_species] = {
 	portrait = random
 	### adds a random trait filtered by the given trigger, the Scope is the trait token, and the original scope is in Prev
 	## cardinality = 0..1
+	## push_scope = trait
 	add_random_species_trait = single_alias_right[trigger_clause]
 	### effect is fired for randomly selected trait, the Scope is the trait, the original scope is in Prev, and From contains Species
 	## cardinality = 0..1
