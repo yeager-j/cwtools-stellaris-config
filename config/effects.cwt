@@ -9463,6 +9463,9 @@ alias[effect:select_decision] = {
 ### Returns the leader from a custom name
 ## scopes = { country }
 alias[effect:return_leader_from_exile] = value[exiled_leader]
+### Returns an exiled leader from a scope
+## scopes = { country }
+alias[effect:return_leader_from_exile] = scope_group[target_leader]
 
 ### Kills the scoped leader saved with a custom name
 ## scopes = { country }

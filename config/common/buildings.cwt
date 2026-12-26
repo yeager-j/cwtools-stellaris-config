@@ -220,7 +220,8 @@ building = {
 	## replace_scopes = { root = country this = country }
 	show_tech_unlock_if = single_alias_right[trigger_clause]
 
-	## cardinality = 0..1
+	### Repeated blocks add up
+	## cardinality = 0..inf
 	## replace_scopes = { this = colony root = colony }
 	planet_modifier = single_alias_right[modifier_clause]
 	## cardinality = 0..1

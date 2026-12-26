@@ -255,7 +255,8 @@ technology = {
 		}
 	}
 
-	## cardinality = 0..1
+	### Repeated blocks add up
+	## cardinality = 0..inf
 	## replace_scopes = { this = country root = country }
 	weight_modifier = {
 		alias_name[modifier_rule] = alias_match_left[modifier_rule]
