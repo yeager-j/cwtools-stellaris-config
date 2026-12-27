@@ -228,6 +228,7 @@ job = {
 
 	### Applies when the leader has the class. Key: leader class key.
 	## cardinality = 0..1
+	## replace_scopes = { this = colony root = colony }
 	leader_background_class_weight = {
 		## cardinality = 0..inf
 		<leader_class> = {
@@ -239,6 +240,7 @@ job = {
 
 	### Applies when the empire holds the ethic, not the leader.
 	## cardinality = 0..1
+	## replace_scopes = { this = colony root = colony }
 	leader_background_ethic_weight = {
 		## cardinality = 0..inf
 		<ethic> = {
