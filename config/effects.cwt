@@ -9466,6 +9466,7 @@ alias[effect:spawn_custom_debris] = {
 	for = scope_group[target_country]
 	### (optional) used to check if the ship must be added to the debris.
 	## cardinality = 0..1
+	## push_scope = ship
 	should_add_ship_to_debris = single_alias_right[trigger_clause]
 	### (default no) used to specify and override country behaviour towards this debris.
 	## cardinality = 0..1

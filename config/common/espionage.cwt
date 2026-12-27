@@ -195,9 +195,11 @@ espionage_operation = {
 	}
 
 	### Effect to fire when a roll fails, with scope this=spy operation.
+    ## replace_scopes = { this = espionage_operation }
     on_roll_failed = single_alias_right[effect_clause]
 	### Effect to fire upon operation creation, with scope this=spy operation.
     ## cardinality = 0..1
+    ## replace_scopes = { this = espionage_operation }
     on_create = single_alias_right[effect_clause]
 }
 
