@@ -11,6 +11,7 @@ types = {
 		name_field = name
 		skip_root_key = objectTypes
 		path = "gfx/models"
+		path = "gfx/particles"
 		path_extension = .gfx
 		severity = warning
 	}
