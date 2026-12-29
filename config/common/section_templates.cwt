@@ -1,4 +1,5 @@
 types = {
+	## type_key_filter = ship_section_template
 	type[section_template] = {
 		name_field = "key"
 		path = "game/common/section_templates"
